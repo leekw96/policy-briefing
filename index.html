@@ -75,11 +75,31 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   tbody td{border:0;padding:2px 0}td.nw{white-space:normal}
   td[data-l]::before{content:attr(data-l) " · ";color:var(--muted)}
 }
-@media print{.filters,.pick{display:none}.grid{grid-template-columns:1fr}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-12px}
+.tabs button{font:500 15px var(--sans);padding:12px 18px;min-height:44px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mgroup{display:grid;gap:12px}
+.mgroup h2{margin:0}.mgroup .gdesc{font-size:13px;color:var(--muted);font-weight:400;margin-left:8px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap)}
+.mcard{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.mcard .mname{font-size:13.5px;color:var(--muted)}
+.mcard .mval{font-family:var(--serif);font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.mcard .munit{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:4px}
+.mcard .mchg{font-size:13.5px;font-weight:500}
+.mchg.good{color:var(--ok)}.mchg.bad{color:var(--bad)}.mchg.neutral{color:var(--fg)}
+.mcard .mnote{font-size:12.5px;color:var(--muted);line-height:1.55;margin:2px 0 0}
+.mcard .mmeta{font-size:12px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px}
+@media print{.filters,.pick,.tabs{display:none}.grid{grid-template-columns:1fr}[hidden]{display:block!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="브리핑 구분">
+    <button type="button" role="tab" id="tab-btn-hr" aria-controls="tab-hr" aria-selected="true">HR 정책</button>
+    <button type="button" role="tab" id="tab-btn-macro" aria-controls="tab-macro" aria-selected="false">경영환경</button>
+  </nav>
+<div id="tab-hr" role="tabpanel" aria-labelledby="tab-btn-hr" style="display:grid;gap:28px">
   <header class="head">
     <div>
       <p class="kicker">경영지원부 · 매주 월요일 발행</p>
@@ -130,10 +150,22 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     </aside>
   </div>
 
-  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다.</p>
+</div>
+<div id="tab-macro" role="tabpanel" aria-labelledby="tab-btn-macro" hidden style="gap:28px">
+  <header class="head">
+    <div>
+      <p class="kicker">경영지원부 · 공식 발표값 기준</p>
+      <h1>경영환경 지표</h1>
+      <p class="lede" id="m-lede">불러오는 중</p>
+    </div>
+  </header>
+  <div id="m-groups" style="display:grid;gap:28px"></div>
+</div>
+  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다. 경영환경 지표는 정부·한국은행 공식 발표값만 싣고, 추정값은 넣지 않습니다.</p>
 </div>
 
 <script src="data/briefings.js"></script>
+<script src="data/indicators.js"></script>
 <script>
 {
   const ROWS = (window.BRIEFING_ROWS || []).filter((r) => r['구분']);
@@ -221,6 +253,50 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     list('follow', '후속', (r) => { const li = el('li'); li.append(el('span', 'when', '→'), el('span', null, r['항목'])); return li; }, '단계가 바뀐 항목 없음');
   }
   render();
+}
+</script>
+
+<script>
+{
+  const M = window.INDICATORS || {groups: [], items: []};
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+  const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
+  const arrow = {up: '▲ ', down: '▼ ', flat: '― '};
+  const lede = document.getElementById('m-lede');
+  lede.replaceChildren('가공식품 유통 관점의 핵심 지표 ', el('b', null, M.items.length), '개 · 갱신 ', el('b', null, M.updated || '—'), '. 지표마다 기준 시점이 다르니 카드의 기준 시점을 확인하세요.');
+  const wrap = document.getElementById('m-groups');
+  wrap.replaceChildren(...M.groups.map((g) => {
+    const sec = el('section', 'mgroup');
+    const h = el('h2', null, g.name); h.append(el('span', 'gdesc', g.desc || ''));
+    const grid = el('div', 'mgrid');
+    grid.append(...M.items.filter((it) => it.group === g.key).map((it) => {
+      const c = el('article', 'mcard');
+      const v = el('div', 'mval', it.value); if (it.unit) v.append(el('span', 'munit', it.unit));
+      const meta = el('div', 'mmeta');
+      meta.append(el('span', null, '기준 ' + (it.period || '—')), el('span', null, '발표 ' + (it.released || '—')));
+      const u = safeUrl(it.url);
+      if (u) { const a = el('a', null, (it.source || '원문') + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; meta.append(a); }
+      c.append(el('div', 'mname', it.name), v, el('div', 'mchg ' + (it.tone || 'neutral'), (arrow[it.trend] || '') + (it.change || '')));
+      if (it.note) c.append(el('p', 'mnote', it.note));
+      c.append(meta);
+      return c;
+    }));
+    sec.append(h, grid);
+    return sec;
+  }));
+
+  const tabs = [['hr', 'HR 정책 브리핑'], ['macro', '경영환경 지표 · HR 정책 브리핑']];
+  function show(key) {
+    for (const [k] of tabs) {
+      const on = k === key;
+      document.getElementById('tab-btn-' + k).setAttribute('aria-selected', String(on));
+      const panel = document.getElementById('tab-' + k);
+      panel.hidden = !on; panel.style.display = on ? 'grid' : 'none';
+    }
+    document.title = (tabs.find(([k]) => k === key) || tabs[0])[1];
+  }
+  for (const [k] of tabs) document.getElementById('tab-btn-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', k === 'macro' ? '#macro' : location.pathname + location.search); });
+  show(location.hash === '#macro' ? 'macro' : 'hr');
 }
 </script>
 </body>
