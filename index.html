@@ -92,7 +92,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   <section class="kpis" aria-label="이번 호 요약">
     <div class="tile"><span class="lab">꼭 볼 것</span><span class="val" id="k-must">—</span><span class="sub">이번 호에서 먼저 확인할 정책</span></div>
     <div class="tile alert"><span class="lab">회사 영향 '상'</span><span class="val" id="k-high">—</span><span class="sub">인건비·급여 처리가 직접 바뀌는 항목</span></div>
-    <div class="tile"><span class="lab">분야별 동향</span><span class="val" id="k-trend">—</span><span class="sub">노무·급여·복지 정책 항목</span></div>
+    <div class="tile"><span class="lab">분야별 동향</span><span class="val" id="k-trend">—</span><span class="sub">노무·급여·복지·세무 정책 항목</span></div>
     <div class="tile"><span class="lab">회사 대응 필요</span><span class="val" id="k-act">—</span><span class="sub">담당 부서가 처리할 일</span></div>
   </section>
 
@@ -109,6 +109,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
         <button type="button" data-area="노무" aria-pressed="false">노무</button>
         <button type="button" data-area="급여" aria-pressed="false">급여</button>
         <button type="button" data-area="복지" aria-pressed="false">복지</button>
+        <button type="button" data-area="세무" aria-pressed="false">세무</button>
       </div>
       <div class="tablewrap">
         <table>
@@ -207,7 +208,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     renderTrends();
 
     const colors = {'상': 'var(--bad)', '중': 'var(--warn)', '하': 'var(--muted)'};
-    const counts = ['노무', '급여', '복지'].map((a) => { const o = {a, '상': 0, '중': 0, '하': 0}; for (const r of trends) if (r['분야'] === a && o[r['회사영향']] !== undefined) o[r['회사영향']]++; o.t = o['상'] + o['중'] + o['하']; return o; });
+    const counts = ['노무', '급여', '복지', '세무'].map((a) => { const o = {a, '상': 0, '중': 0, '하': 0}; for (const r of trends) if (r['분야'] === a && o[r['회사영향']] !== undefined) o[r['회사영향']]++; o.t = o['상'] + o['중'] + o['하']; return o; });
     const max = Math.max(1, ...counts.map((o) => o.t));
     $('areas').replaceChildren(...counts.map((o) => {
       const line = el('div', 'bar'); const track = el('div', 'track'); track.style.width = (o.t / max * 100) + '%';
