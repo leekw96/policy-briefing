@@ -174,7 +174,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   </header>
   <div id="m-groups" style="display:grid;gap:28px"></div>
 </div>
-  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다. 경영환경 모니터링 지표는 정부·한국은행 공식 발표값만 싣고, 추정값은 넣지 않습니다.</p>
+  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다. 경영환경 모니터링 지표는 정부·한국은행·대한상의·FAO 등 공식 발표값만 싣고, 추정값은 넣지 않습니다.</p>
 </div>
 
 <script src="data/briefings.js"></script>
@@ -276,7 +276,8 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
   const arrow = {up: '▲ ', down: '▼ ', flat: '― '};
   const lede = document.getElementById('m-lede');
-  lede.replaceChildren('가공식품 유통 관점의 핵심 지표 ', el('b', null, M.items.length), '개 · 갱신 ', el('b', null, M.updated || '—'), '. 지표마다 기준 시점이 다르니 카드의 기준 시점을 확인하세요.');
+  const BARS = Array.isArray(M.bars) ? M.bars : (M.channels ? [Object.assign({group: 'sales'}, M.channels)] : []);
+  lede.replaceChildren('식품·유통 관점의 핵심 지표 ', el('b', null, M.items.length + BARS.length), '개 · 갱신 ', el('b', null, M.updated || '—'), '. 지표마다 기준 시점이 다르니 카드의 기준 시점을 확인하세요.');
   const wrap = document.getElementById('m-groups');
   wrap.replaceChildren(...M.groups.map((g) => {
     const sec = el('section', 'mgroup');
@@ -294,13 +295,13 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
       c.append(meta);
       return c;
     }));
-    if (g.key === 'sales' && M.channels && M.channels.rows) {
-      const C = M.channels, c = el('article', 'mcard chcard');
+    for (const C of BARS.filter((b) => b.group === g.key && Array.isArray(b.rows))) {
+      const c = el('article', 'mcard chcard');
       c.append(el('div', 'mname', C.name));
       const max = Math.max(1, ...C.rows.map((r) => Math.abs(Number(r.value) || 0)));
       for (const r of C.rows) {
         const v = Number(r.value) || 0, row = el('div', 'chrow');
-        const lab = el('div', 'chlab', r.channel); lab.append(el('small', null, r.item + (r.extra ? ' · ' + r.extra : ''))); if (r.share != null) lab.append(el('small', null, '전체 매출 비중 ' + Number(r.share).toFixed(1) + '%'));
+        const lab = el('div', 'chlab', r.channel); if (r.item || r.extra) lab.append(el('small', null, [r.item, r.extra].filter(Boolean).join(' · '))); if (r.share != null) lab.append(el('small', null, '전체 매출 비중 ' + Number(r.share).toFixed(1) + '%'));
         const bar = el('div', 'chbar'), neg = el('div', 'neg'), pos = el('div', 'pos');
         const fill = el('span'); fill.style.width = (Math.abs(v) / max * 100) + '%';
         const num = el('b', null, (v > 0 ? '+' : '') + v.toFixed(1) + '%');
