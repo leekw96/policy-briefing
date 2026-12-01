@@ -297,7 +297,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
       const max = Math.max(1, ...C.rows.map((r) => Math.abs(Number(r.value) || 0)));
       for (const r of C.rows) {
         const v = Number(r.value) || 0, row = el('div', 'chrow');
-        const lab = el('div', 'chlab', r.channel); lab.append(el('small', null, r.item + (r.extra ? ' · ' + r.extra : '')));
+        const lab = el('div', 'chlab', r.channel); lab.append(el('small', null, r.item + (r.extra ? ' · ' + r.extra : ''))); if (r.share != null) lab.append(el('small', null, '전체 매출 비중 ' + Number(r.share).toFixed(1) + '%'));
         const bar = el('div', 'chbar'), neg = el('div', 'neg'), pos = el('div', 'pos');
         const fill = el('span'); fill.style.width = (Math.abs(v) / max * 100) + '%';
         const num = el('b', null, (v > 0 ? '+' : '') + v.toFixed(1) + '%');
