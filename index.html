@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>경영지표 모니터링</title>
-<meta name="description" content="경영지표 모니터링 · HR 정책 · TM·소비자 정책 브리핑">
+<meta name="description" content="경영지표 모니터링 · HR 정책 · 식품·유통 정책 브리핑">
 <meta property="og:title" content="경영지표 모니터링">
-<meta property="og:description" content="경영지표 모니터링 · HR 정책 · TM·소비자 정책 브리핑">
+<meta property="og:description" content="경영지표 모니터링 · HR 정책 · 식품·유통 정책 브리핑">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -111,7 +111,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   <nav class="tabs" role="tablist" aria-label="브리핑 구분">
     <button type="button" role="tab" id="tab-btn-macro" aria-controls="tab-macro" aria-selected="true">경영지표 모니터링</button>
     <button type="button" role="tab" id="tab-btn-hr" aria-controls="tab-hr" aria-selected="false">HR 정책</button>
-    <button type="button" role="tab" id="tab-btn-consumer" aria-controls="tab-consumer" aria-selected="false">TM·소비자 정책</button>
+    <button type="button" role="tab" id="tab-btn-industry" aria-controls="tab-industry" aria-selected="false">식품·유통 정책</button>
   </nav>
 <div id="tab-hr" role="tabpanel" aria-labelledby="tab-btn-hr" hidden style="gap:28px">
   <header class="head">
@@ -173,7 +173,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
 </div>
 
 <script src="data/briefings.js"></script>
-<script src="data/consumer.js"></script>
+<script src="data/industry.js"></script>
 <script src="data/indicators.js"></script>
 <script>
 function briefing(panel, cfg) {
@@ -270,11 +270,11 @@ function briefing(panel, cfg) {
 {
   const hr = document.getElementById('tab-hr');
   const cp = hr.cloneNode(true);
-  cp.id = 'tab-consumer'; cp.setAttribute('aria-labelledby', 'tab-btn-consumer');
+  cp.id = 'tab-industry'; cp.setAttribute('aria-labelledby', 'tab-btn-industry');
   hr.after(cp);
   briefing(hr, {rows: window.BRIEFING_ROWS, areas: ['노무', '급여', '복지', '세무'], hash: 'no-'});
-  briefing(cp, {rows: window.CONSUMER_ROWS, areas: ['개인정보', 'TM 규제', '포인트·결제', '표시·광고'], hash: 'c-no-',
-    title: 'TM·소비자 정책 브리핑', 'high-sub': 'TM 영업·고객정보 처리가 직접 바뀌는 항목', 'trend-sub': '개인정보·TM 규제·포인트·표시광고 항목',
+  briefing(cp, {rows: window.INDUSTRY_ROWS, areas: ['식품 정책', '유통 정책', '식품 업계', '유통 업계'], hash: 'i-no-',
+    title: '식품·유통 정책 브리핑', 'high-sub': '매입·판매·상품 운영이 직접 바뀌는 항목', 'trend-sub': '식품·유통 정책과 업계 동향',
     empty: '아직 발행된 호가 없습니다. 매주 월요일 08시경 자동 발행됩니다.'});
 }
 </script>
@@ -331,7 +331,7 @@ function briefing(panel, cfg) {
     return sec;
   }));
 
-  const tabs = [['macro', '경영지표 모니터링'], ['hr', 'HR 정책 브리핑'], ['consumer', 'TM·소비자 정책 브리핑']];
+  const tabs = [['macro', '경영지표 모니터링'], ['hr', 'HR 정책 브리핑'], ['industry', '식품·유통 정책 브리핑']];
   function show(key) {
     for (const [k] of tabs) {
       const on = k === key;
@@ -342,7 +342,7 @@ function briefing(panel, cfg) {
     document.title = '경영지표 모니터링';
   }
   for (const [k] of tabs) document.getElementById('tab-btn-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', k === 'macro' ? location.pathname + location.search : '#' + k); });
-  show(/^#(hr|no-\d+)$/.test(location.hash) ? 'hr' : /^#(consumer|c-no-\d+)$/.test(location.hash) ? 'consumer' : 'macro');
+  show(/^#(hr|no-\d+)$/.test(location.hash) ? 'hr' : /^#(industry|i-no-\d+)$/.test(location.hash) ? 'industry' : 'macro');
 }
 </script>
 </body>

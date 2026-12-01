@@ -2,7 +2,7 @@
 
 사용법:
     python3 tools/append_issue.py new_rows.json                     # HR 정책 (data/briefings.js)
-    python3 tools/append_issue.py --target consumer new_rows.json   # TM·소비자 정책 (data/consumer.js)
+    python3 tools/append_issue.py --target industry new_rows.json   # 식품·유통 정책 (data/industry.js)
 
 new_rows.json 은 항목 객체의 JSON 배열입니다. 필드는 README의 "데이터 형식"을 따릅니다.
 같은 호 번호가 이미 있으면 추가하지 않고 멈춥니다(중복 방지).
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "data"
 TARGETS = {
     "hr": (ROOT / "briefings.js", "window.BRIEFING_ROWS = ", {"노무", "급여", "복지", "세무"}),
-    "consumer": (ROOT / "consumer.js", "window.CONSUMER_ROWS = ", {"개인정보", "TM 규제", "포인트·결제", "표시·광고"}),
+    "industry": (ROOT / "industry.js", "window.INDUSTRY_ROWS = ", {"식품 정책", "유통 정책", "식품 업계", "유통 업계"}),
 }
 DATA, PREFIX, AREAS = TARGETS["hr"]
 KINDS = {"꼭 볼 것", "동향", "대응", "일정", "후속"}
