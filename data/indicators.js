@@ -7,7 +7,7 @@ window.INDICATORS = {
  "groups": [
   {"key": "sales", "name": "판매·수요", "desc": "가공식품이 얼마나 팔릴지"},
   {"key": "cost", "name": "가격·원가", "desc": "매입가와 판매가 흐름"},
-  {"key": "env", "name": "경영 환경", "desc": "환율·금리"}
+  {"key": "env", "name": "금융 환경", "desc": "환율·금리"}
  ],
 
  "channels": {
