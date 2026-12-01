@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HR 정책 브리핑</title>
+<title>경영지원 브리핑</title>
+<meta name="description" content="경영환경 모니터링 · HR 정책 브리핑">
+<meta property="og:title" content="경영지원 브리핑">
+<meta property="og:description" content="경영환경 모니터링 · HR 정책 브리핑">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -325,7 +328,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
       const panel = document.getElementById('tab-' + k);
       panel.hidden = !on; panel.style.display = on ? 'grid' : 'none';
     }
-    document.title = (tabs.find(([k]) => k === key) || tabs[0])[1];
+    document.title = '경영지원 브리핑 · ' + (tabs.find(([k]) => k === key) || tabs[0])[1];
   }
   for (const [k] of tabs) document.getElementById('tab-btn-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', k === 'hr' ? '#hr' : location.pathname + location.search); });
   show(/^#(hr|no-\d+)$/.test(location.hash) ? 'hr' : 'macro');
