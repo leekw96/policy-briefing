@@ -106,10 +106,10 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
 <body>
 <div class="wrap">
   <nav class="tabs" role="tablist" aria-label="브리핑 구분">
-    <button type="button" role="tab" id="tab-btn-hr" aria-controls="tab-hr" aria-selected="true">HR 정책</button>
-    <button type="button" role="tab" id="tab-btn-macro" aria-controls="tab-macro" aria-selected="false">경영환경</button>
+    <button type="button" role="tab" id="tab-btn-macro" aria-controls="tab-macro" aria-selected="true">경영환경 모니터링</button>
+    <button type="button" role="tab" id="tab-btn-hr" aria-controls="tab-hr" aria-selected="false">HR 정책</button>
   </nav>
-<div id="tab-hr" role="tabpanel" aria-labelledby="tab-btn-hr" style="display:grid;gap:28px">
+<div id="tab-hr" role="tabpanel" aria-labelledby="tab-btn-hr" hidden style="gap:28px">
   <header class="head">
     <div>
       <p class="kicker">경영지원부 · 매주 월요일 발행</p>
@@ -161,17 +161,17 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   </div>
 
 </div>
-<div id="tab-macro" role="tabpanel" aria-labelledby="tab-btn-macro" hidden style="gap:28px">
+<div id="tab-macro" role="tabpanel" aria-labelledby="tab-btn-macro" style="display:grid;gap:28px">
   <header class="head">
     <div>
       <p class="kicker">경영지원부 · 공식 발표값 기준</p>
-      <h1>경영환경 지표</h1>
+      <h1>경영환경 모니터링</h1>
       <p class="lede" id="m-lede">불러오는 중</p>
     </div>
   </header>
   <div id="m-groups" style="display:grid;gap:28px"></div>
 </div>
-  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다. 경영환경 지표는 정부·한국은행 공식 발표값만 싣고, 추정값은 넣지 않습니다.</p>
+  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다. 경영환경 모니터링 지표는 정부·한국은행 공식 발표값만 싣고, 추정값은 넣지 않습니다.</p>
 </div>
 
 <script src="data/briefings.js"></script>
@@ -317,7 +317,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     return sec;
   }));
 
-  const tabs = [['hr', 'HR 정책 브리핑'], ['macro', '경영환경 지표 · HR 정책 브리핑']];
+  const tabs = [['macro', '경영환경 모니터링'], ['hr', 'HR 정책 브리핑']];
   function show(key) {
     for (const [k] of tabs) {
       const on = k === key;
@@ -327,8 +327,8 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     }
     document.title = (tabs.find(([k]) => k === key) || tabs[0])[1];
   }
-  for (const [k] of tabs) document.getElementById('tab-btn-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', k === 'macro' ? '#macro' : location.pathname + location.search); });
-  show(location.hash === '#macro' ? 'macro' : 'hr');
+  for (const [k] of tabs) document.getElementById('tab-btn-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', k === 'hr' ? '#hr' : location.pathname + location.search); });
+  show(/^#(hr|no-\d+)$/.test(location.hash) ? 'hr' : 'macro');
 }
 </script>
 </body>
