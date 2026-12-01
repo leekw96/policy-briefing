@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노무·급여·복지 정책 브리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#ffffff;--panel:#f6f7f8;--fg:#15181b;--muted:#5d6670;--line:#e1e4e8;
+  --bad:#c8322a;--warn:#b7791f;--ok:#2f7d55;--accent:#1f5f8b;
+  --r:10px;--gap:16px;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121518;--panel:#1a1e22;--fg:#e8eaed;--muted:#9aa3ad;--line:#2b3138;--bad:#ef6b62;--warn:#e0a548;--accent:#6fb0dc}
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans)}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 48px;display:grid;gap:28px}
+a{color:var(--accent)}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}
+.kicker{font-size:13px;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin:0;text-wrap:balance}
+.lede{margin:10px 0 0;color:var(--muted);max-width:70ch}
+.lede b{color:var(--fg);font-weight:500}
+.pick{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+select{font:15px var(--sans);min-height:42px;min-width:220px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--gap)}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px}
+.tile .lab{font-size:13px;color:var(--muted)}
+.tile .val{font-family:var(--serif);font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:12.5px;color:var(--muted)}
+.tile.alert .val{color:var(--bad)}
+h2{font-size:18px;font-weight:500;margin:0 0 14px}
+.must{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:var(--gap)}
+.card{border:1px solid var(--line);border-left:3px solid var(--bad);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.mid{border-left-color:var(--warn)}.card.low{border-left-color:var(--line)}
+.card h3{margin:0;font-size:15.5px;font-weight:500;line-height:1.45}
+.card p{margin:0;font-size:13.5px;line-height:1.65}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--muted);align-items:center}
+.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.chip.h{border-color:var(--bad);color:var(--bad)}.chip.m{border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.filters button{font:13px var(--sans);padding:6px 14px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.filters button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:500;color:var(--muted);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+td.nw{white-space:nowrap}td.item{min-width:230px}
+.side{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.panel h2{font-size:15.5px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:13.5px;line-height:1.55}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.when{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;margin:0}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:13px}
+.track{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.track span{display:block;height:100%}
+.key{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-top:10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:0}
+@media (max-width:600px){
+  table{font-size:13px}thead{display:none}
+  tbody tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+  tbody td{border:0;padding:2px 0}td.nw{white-space:normal}
+  td[data-l]::before{content:attr(data-l) " · ";color:var(--muted)}
+}
+@media print{.filters,.pick{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <p class="kicker">경영지원부 · 매주 월요일 발행</p>
+      <h1>노무·급여·복지 정책 브리핑</h1>
+      <p class="lede" id="lede">불러오는 중</p>
+    </div>
+    <label class="pick">호 선택<select id="issue" aria-label="호 선택"></select></label>
+  </header>
+
+  <section class="kpis" aria-label="이번 호 요약">
+    <div class="tile"><span class="lab">꼭 볼 것</span><span class="val" id="k-must">—</span><span class="sub">이번 호에서 먼저 확인할 정책</span></div>
+    <div class="tile alert"><span class="lab">회사 영향 '상'</span><span class="val" id="k-high">—</span><span class="sub">인건비·급여 처리가 직접 바뀌는 항목</span></div>
+    <div class="tile"><span class="lab">분야별 동향</span><span class="val" id="k-trend">—</span><span class="sub">노무·급여·복지 정책 항목</span></div>
+    <div class="tile"><span class="lab">회사 대응 필요</span><span class="val" id="k-act">—</span><span class="sub">담당 부서가 처리할 일</span></div>
+  </section>
+
+  <section>
+    <h2>이번 주 꼭 볼 것</h2>
+    <div class="must" id="must"></div>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>분야별 동향</h2>
+      <div class="filters" role="group" aria-label="분야">
+        <button type="button" data-area="" aria-pressed="true">전체</button>
+        <button type="button" data-area="노무" aria-pressed="false">노무</button>
+        <button type="button" data-area="급여" aria-pressed="false">급여</button>
+        <button type="button" data-area="복지" aria-pressed="false">복지</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>분야</th><th>항목</th><th>단계</th><th>시행(예정)일</th><th>영향</th><th>출처</th></tr></thead>
+          <tbody id="trends"></tbody>
+        </table>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="panel">
+        <h2>분야별 회사 영향</h2>
+        <div class="bars" id="areas"></div>
+        <div class="key"><span><i style="background:var(--bad)"></i>상</span><span><i style="background:var(--warn)"></i>중</span><span><i style="background:var(--muted)"></i>하</span></div>
+      </section>
+      <section class="panel"><h2>회사 대응 필요 사항</h2><ul class="list" id="actions"></ul></section>
+      <section class="panel"><h2>다가오는 일정</h2><ul class="list" id="upcoming"></ul></section>
+      <section class="panel"><h2>지난 호 후속</h2><ul class="list" id="follow"></ul></section>
+    </aside>
+  </div>
+
+  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다.</p>
+</div>
+
+<script src="data/briefings.js"></script>
+<script>
+{
+  const ROWS = (window.BRIEFING_ROWS || []).filter((r) => r['구분']);
+  const st = {issue: null, area: ''};
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+  const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
+  const impCls = (v) => (v === '상' ? 'h' : v === '중' ? 'm' : '');
+  const issues = [...new Set(ROWS.map((r) => String(r['호'])))].sort((a, b) => Number(b) - Number(a));
+  const cur = () => (issues.includes(st.issue) ? st.issue : (issues[0] ?? null));
+  const of = (kind) => ROWS.filter((r) => String(r['호']) === cur() && (!kind || r['구분'] === kind));
+  const link = (r, suffix) => { const u = safeUrl(r['URL']); if (!u) return el('span', null, r['출처'] || ''); const a = el('a', null, (r['출처'] || '원문') + (suffix || '')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; };
+
+  const sel = $('issue');
+  const date = (k) => (ROWS.find((r) => String(r['호']) === k) || {})['발행일'] || '';
+  sel.replaceChildren(...issues.map((k) => new Option(k === '0' ? '샘플 (' + date(k) + ')' : '제' + k + '호 (' + date(k) + ')', k)));
+  const fromHash = (location.hash.match(/^#no-(\d+)$/) || [])[1];
+  if (fromHash && issues.includes(fromHash)) st.issue = fromHash;
+  sel.addEventListener('change', () => { st.issue = sel.value; history.replaceState(null, '', '#no-' + sel.value); render(); });
+
+  for (const b of document.querySelectorAll('.filters button')) {
+    b.addEventListener('click', () => {
+      st.area = b.dataset.area || '';
+      for (const x of document.querySelectorAll('.filters button')) x.setAttribute('aria-pressed', String(x === b));
+      renderTrends();
+    });
+  }
+
+  function renderTrends() {
+    const tb = $('trends');
+    const order = {'상': 0, '중': 1, '하': 2};
+    const rows = of('동향').filter((r) => !st.area || r['분야'] === st.area).sort((a, b) => (order[a['회사영향']] ?? 3) - (order[b['회사영향']] ?? 3));
+    if (!rows.length) { const tr = el('tr'); const td = el('td', 'empty', '해당 사항 없음'); td.colSpan = 6; tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = el('tr');
+      const c = (cls, label, content) => { const td = el('td', cls); td.dataset.l = label; if (content instanceof Node) td.append(content); else td.textContent = content ?? ''; return td; };
+      const item = el('div'); item.append(el('div', null, r['항목'])); if (r['설명']) item.append(el('div', 'empty', r['설명']));
+      tr.append(c('nw', '분야', r['분야']), c('item', '항목', item), c('nw', '단계', r['단계']), c('nw', '시행', r['시행·기한']), c('nw', '영향', el('span', 'chip ' + impCls(r['회사영향']), r['회사영향'] || '-')), c('', '출처', link(r)));
+      return tr;
+    }));
+  }
+
+  function list(id, kind, render, emptyText) {
+    const rows = of(kind);
+    $(id).replaceChildren(...(rows.length ? rows.map(render) : [el('li', 'empty', emptyText)]));
+  }
+
+  function render() {
+    sel.value = cur() ?? '';
+    const c = cur();
+    if (c == null) { $('lede').textContent = '아직 발행된 브리핑이 없습니다.'; return; }
+    const all = of(); const first = all[0] || {};
+    const must = of('꼭 볼 것'); const trends = of('동향'); const acts = of('대응');
+    const review = all.filter((r) => r['검토'] !== '검토 완료').length;
+    $('lede').replaceChildren(
+      (c === '0' ? '샘플 호' : '제' + c + '호') + ' · 대상 기간 ', el('b', null, first['대상기간'] || '—'),
+      ' · 발행 ', el('b', null, first['발행일'] || '—'), '. 꼭 볼 정책 ', el('b', null, must.length), '건, ',
+      ...(review ? ['검토 전 항목 ', el('b', null, review), '건.'] : ['모든 항목 검토 완료.']));
+    $('k-must').textContent = must.length;
+    $('k-high').textContent = [...must, ...trends].filter((r) => r['회사영향'] === '상').length;
+    $('k-trend').textContent = trends.length;
+    $('k-act').textContent = acts.length;
+
+    $('must').replaceChildren(...(must.length ? must.map((r) => {
+      const card = el('article', 'card' + (r['회사영향'] === '중' ? ' mid' : r['회사영향'] === '하' ? ' low' : ''));
+      const meta = el('div', 'meta'); meta.append(el('span', 'chip', r['단계'] || '단계 미확인'), el('span', 'chip ' + impCls(r['회사영향']), '영향 ' + (r['회사영향'] || '-')), el('span', null, r['분야'] || ''));
+      const foot = el('div', 'meta'); if (r['시행·기한']) foot.append(el('span', null, r['시행·기한'])); foot.append(link(r, ' ↗'));
+      card.append(meta, el('h3', null, r['항목']), el('p', null, r['설명'] || ''), foot);
+      return card;
+    }) : [el('p', 'empty', '이번 호에 꼭 볼 정책이 없습니다.')]));
+
+    renderTrends();
+
+    const colors = {'상': 'var(--bad)', '중': 'var(--warn)', '하': 'var(--muted)'};
+    const counts = ['노무', '급여', '복지'].map((a) => { const o = {a, '상': 0, '중': 0, '하': 0}; for (const r of trends) if (r['분야'] === a && o[r['회사영향']] !== undefined) o[r['회사영향']]++; o.t = o['상'] + o['중'] + o['하']; return o; });
+    const max = Math.max(1, ...counts.map((o) => o.t));
+    $('areas').replaceChildren(...counts.map((o) => {
+      const line = el('div', 'bar'); const track = el('div', 'track'); track.style.width = (o.t / max * 100) + '%';
+      for (const k of ['상', '중', '하']) if (o[k]) { const s = el('span'); s.style.width = (o[k] / o.t * 100) + '%'; s.style.background = colors[k]; s.title = o.a + ' ' + k + ' ' + o[k] + '건'; track.append(s); }
+      const w = el('div'); w.append(track); line.append(el('span', null, o.a), w, el('span', 'when', o.t + '건')); return line;
+    }));
+
+    list('actions', '대응', (r) => { const li = el('li'); const d = el('div'); d.append(el('div', null, r['항목']), el('div', 'empty', [r['담당'], r['시행·기한']].filter(Boolean).join(' · '))); li.append(el('span', 'when', '□'), d); return li; }, '해당 사항 없음');
+    list('upcoming', '일정', (r) => { const li = el('li'); li.append(el('span', 'when', r['시행·기한'] || ''), el('span', null, r['항목'])); return li; }, '향후 4주 내 일정 없음');
+    list('follow', '후속', (r) => { const li = el('li'); li.append(el('span', 'when', '→'), el('span', null, r['항목'])); return li; }, '단계가 바뀐 항목 없음');
+  }
+  render();
+}
+</script>
+</body>
+</html>
