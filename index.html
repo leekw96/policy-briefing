@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>경영지표 모니터링</title>
-<meta name="description" content="경영지표 모니터링 · HR 정책 브리핑">
+<meta name="description" content="경영지표 모니터링 · HR 정책 · TM·소비자 정책 브리핑">
 <meta property="og:title" content="경영지표 모니터링">
-<meta property="og:description" content="경영지표 모니터링 · HR 정책 브리핑">
+<meta property="og:description" content="경영지표 모니터링 · HR 정책 · TM·소비자 정책 브리핑">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -111,55 +111,50 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   <nav class="tabs" role="tablist" aria-label="브리핑 구분">
     <button type="button" role="tab" id="tab-btn-macro" aria-controls="tab-macro" aria-selected="true">경영지표 모니터링</button>
     <button type="button" role="tab" id="tab-btn-hr" aria-controls="tab-hr" aria-selected="false">HR 정책</button>
+    <button type="button" role="tab" id="tab-btn-consumer" aria-controls="tab-consumer" aria-selected="false">TM·소비자 정책</button>
   </nav>
 <div id="tab-hr" role="tabpanel" aria-labelledby="tab-btn-hr" hidden style="gap:28px">
   <header class="head">
     <div>
-      <p class="kicker">경영지원부 · 매주 월요일 발행</p>
-      <h1>HR 정책 브리핑</h1>
-      <p class="lede" id="lede">불러오는 중</p>
+      <p class="kicker" data-k="kicker">경영지원부 · 매주 월요일 발행</p>
+      <h1 data-k="title">HR 정책 브리핑</h1>
+      <p class="lede" data-k="lede">불러오는 중</p>
     </div>
-    <label class="pick">호 선택<select id="issue" aria-label="호 선택"></select></label>
+    <label class="pick">호 선택<select data-k="issue" aria-label="호 선택"></select></label>
   </header>
 
   <section class="kpis" aria-label="이번 호 요약">
-    <div class="tile"><span class="lab">꼭 볼 것</span><span class="val" id="k-must">—</span><span class="sub">이번 호에서 먼저 확인할 정책</span></div>
-    <div class="tile alert"><span class="lab">회사 영향 '상'</span><span class="val" id="k-high">—</span><span class="sub">인건비·급여 처리가 직접 바뀌는 항목</span></div>
-    <div class="tile"><span class="lab">분야별 동향</span><span class="val" id="k-trend">—</span><span class="sub">노무·급여·복지·세무 정책 항목</span></div>
-    <div class="tile"><span class="lab">회사 대응 필요</span><span class="val" id="k-act">—</span><span class="sub">담당 부서가 처리할 일</span></div>
+    <div class="tile"><span class="lab">꼭 볼 것</span><span class="val" data-k="k-must">—</span><span class="sub">이번 호에서 먼저 확인할 정책</span></div>
+    <div class="tile alert"><span class="lab">회사 영향 '상'</span><span class="val" data-k="k-high">—</span><span class="sub" data-k="high-sub">인건비·급여 처리가 직접 바뀌는 항목</span></div>
+    <div class="tile"><span class="lab">분야별 동향</span><span class="val" data-k="k-trend">—</span><span class="sub" data-k="trend-sub">노무·급여·복지·세무 정책 항목</span></div>
+    <div class="tile"><span class="lab">회사 대응 필요</span><span class="val" data-k="k-act">—</span><span class="sub">담당 부서가 처리할 일</span></div>
   </section>
 
   <section>
     <h2>이번 주 꼭 볼 것</h2>
-    <div class="must" id="must"></div>
+    <div class="must" data-k="must"></div>
   </section>
 
   <div class="grid">
     <section>
       <h2>분야별 동향</h2>
-      <div class="filters" role="group" aria-label="분야">
-        <button type="button" data-area="" aria-pressed="true">전체</button>
-        <button type="button" data-area="노무" aria-pressed="false">노무</button>
-        <button type="button" data-area="급여" aria-pressed="false">급여</button>
-        <button type="button" data-area="복지" aria-pressed="false">복지</button>
-        <button type="button" data-area="세무" aria-pressed="false">세무</button>
-      </div>
+      <div class="filters" role="group" aria-label="분야" data-k="filters"></div>
       <div class="tablewrap">
         <table>
           <thead><tr><th>분야</th><th>항목</th><th>단계</th><th>시행(예정)일</th><th>영향</th><th>출처</th></tr></thead>
-          <tbody id="trends"></tbody>
+          <tbody data-k="trends"></tbody>
         </table>
       </div>
     </section>
     <aside class="side">
       <section class="panel">
         <h2>분야별 회사 영향</h2>
-        <div class="bars" id="areas"></div>
+        <div class="bars" data-k="areas"></div>
         <div class="key"><span><i style="background:var(--bad)"></i>상</span><span><i style="background:var(--warn)"></i>중</span><span><i style="background:var(--muted)"></i>하</span></div>
       </section>
-      <section class="panel"><h2>회사 대응 필요 사항</h2><ul class="list" id="actions"></ul></section>
-      <section class="panel"><h2>다가오는 일정</h2><ul class="list" id="upcoming"></ul></section>
-      <section class="panel"><h2>지난 호 후속</h2><ul class="list" id="follow"></ul></section>
+      <section class="panel"><h2>회사 대응 필요 사항</h2><ul class="list" data-k="actions"></ul></section>
+      <section class="panel"><h2>다가오는 일정</h2><ul class="list" data-k="upcoming"></ul></section>
+      <section class="panel"><h2>지난 호 후속</h2><ul class="list" data-k="follow"></ul></section>
     </aside>
   </div>
 
@@ -174,16 +169,17 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   </header>
   <div id="m-groups" style="display:grid;gap:28px"></div>
 </div>
-  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사 확인이 필요합니다. 경영지표 모니터링 지표는 정부·한국은행·대한상의·FAO 등 공식 발표값만 싣고, 추정값은 넣지 않습니다.</p>
+  <p class="foot">공식 출처를 바탕으로 AI가 작성하고 경영지원부가 검토합니다. 동향 파악용이며, 법률 해석과 회사 적용 여부는 노무사·세무사·변호사 등 전문가 확인이 필요합니다. 경영지표 모니터링 지표는 정부·한국은행·대한상의·FAO 등 공식 발표값만 싣고, 추정값은 넣지 않습니다.</p>
 </div>
 
 <script src="data/briefings.js"></script>
+<script src="data/consumer.js"></script>
 <script src="data/indicators.js"></script>
 <script>
-{
-  const ROWS = (window.BRIEFING_ROWS || []).filter((r) => r['구분']);
+function briefing(panel, cfg) {
+  const ROWS = (cfg.rows || []).filter((r) => r['구분']);
   const st = {issue: null, area: ''};
-  const $ = (id) => document.getElementById(id);
+  const $ = (k) => panel.querySelector('[data-k="' + k + '"]');
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
   const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
   const impCls = (v) => (v === '상' ? 'h' : v === '중' ? 'm' : '');
@@ -192,17 +188,21 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   const of = (kind) => ROWS.filter((r) => String(r['호']) === cur() && (!kind || r['구분'] === kind));
   const link = (r, suffix) => { const u = safeUrl(r['URL']); if (!u) return el('span', null, r['출처'] || ''); const a = el('a', null, (r['출처'] || '원문') + (suffix || '')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; };
 
+  for (const k of ['kicker', 'title', 'high-sub', 'trend-sub']) if (cfg[k] && $(k)) $(k).textContent = cfg[k];
   const sel = $('issue');
   const date = (k) => (ROWS.find((r) => String(r['호']) === k) || {})['발행일'] || '';
   sel.replaceChildren(...issues.map((k) => new Option(k === '0' ? '샘플 (' + date(k) + ')' : '제' + k + '호 (' + date(k) + ')', k)));
-  const fromHash = (location.hash.match(/^#no-(\d+)$/) || [])[1];
+  const re = new RegExp('^#' + cfg.hash + '(\\d+)$');
+  const fromHash = (location.hash.match(re) || [])[1];
   if (fromHash && issues.includes(fromHash)) st.issue = fromHash;
-  sel.addEventListener('change', () => { st.issue = sel.value; history.replaceState(null, '', '#no-' + sel.value); render(); });
+  sel.addEventListener('change', () => { st.issue = sel.value; history.replaceState(null, '', '#' + cfg.hash + sel.value); render(); });
 
-  for (const b of document.querySelectorAll('.filters button')) {
+  const fl = $('filters');
+  fl.replaceChildren(...['', ...cfg.areas].map((a) => { const b = el('button', null, a || '전체'); b.type = 'button'; b.dataset.area = a; b.setAttribute('aria-pressed', String(!a)); return b; }));
+  for (const b of fl.querySelectorAll('button')) {
     b.addEventListener('click', () => {
       st.area = b.dataset.area || '';
-      for (const x of document.querySelectorAll('.filters button')) x.setAttribute('aria-pressed', String(x === b));
+      for (const x of fl.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
       renderTrends();
     });
   }
@@ -229,7 +229,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
   function render() {
     sel.value = cur() ?? '';
     const c = cur();
-    if (c == null) { $('lede').textContent = '아직 발행된 브리핑이 없습니다.'; return; }
+    if (c == null) { $('lede').textContent = cfg.empty || '아직 발행된 브리핑이 없습니다.'; return; }
     const all = of(); const first = all[0] || {};
     const must = of('꼭 볼 것'); const trends = of('동향'); const acts = of('대응');
     const review = all.filter((r) => r['검토'] !== '검토 완료').length;
@@ -253,7 +253,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     renderTrends();
 
     const colors = {'상': 'var(--bad)', '중': 'var(--warn)', '하': 'var(--muted)'};
-    const counts = ['노무', '급여', '복지', '세무'].map((a) => { const o = {a, '상': 0, '중': 0, '하': 0}; for (const r of trends) if (r['분야'] === a && o[r['회사영향']] !== undefined) o[r['회사영향']]++; o.t = o['상'] + o['중'] + o['하']; return o; });
+    const counts = cfg.areas.map((a) => { const o = {a, '상': 0, '중': 0, '하': 0}; for (const r of trends) if (r['분야'] === a && o[r['회사영향']] !== undefined) o[r['회사영향']]++; o.t = o['상'] + o['중'] + o['하']; return o; });
     const max = Math.max(1, ...counts.map((o) => o.t));
     $('areas').replaceChildren(...counts.map((o) => {
       const line = el('div', 'bar'); const track = el('div', 'track'); track.style.width = (o.t / max * 100) + '%';
@@ -266,6 +266,16 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     list('follow', '후속', (r) => { const li = el('li'); li.append(el('span', 'when', '→'), el('span', null, r['항목'])); return li; }, '단계가 바뀐 항목 없음');
   }
   render();
+}
+{
+  const hr = document.getElementById('tab-hr');
+  const cp = hr.cloneNode(true);
+  cp.id = 'tab-consumer'; cp.setAttribute('aria-labelledby', 'tab-btn-consumer');
+  hr.after(cp);
+  briefing(hr, {rows: window.BRIEFING_ROWS, areas: ['노무', '급여', '복지', '세무'], hash: 'no-'});
+  briefing(cp, {rows: window.CONSUMER_ROWS, areas: ['개인정보', 'TM 규제', '포인트·결제', '표시·광고'], hash: 'c-no-',
+    title: 'TM·소비자 정책 브리핑', 'high-sub': 'TM 영업·고객정보 처리가 직접 바뀌는 항목', 'trend-sub': '개인정보·TM 규제·포인트·표시광고 항목',
+    empty: '아직 발행된 호가 없습니다. 매주 월요일 08시경 자동 발행됩니다.'});
 }
 </script>
 
@@ -321,7 +331,7 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     return sec;
   }));
 
-  const tabs = [['macro', '경영지표 모니터링'], ['hr', 'HR 정책 브리핑']];
+  const tabs = [['macro', '경영지표 모니터링'], ['hr', 'HR 정책 브리핑'], ['consumer', 'TM·소비자 정책 브리핑']];
   function show(key) {
     for (const [k] of tabs) {
       const on = k === key;
@@ -331,8 +341,8 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
     }
     document.title = '경영지표 모니터링';
   }
-  for (const [k] of tabs) document.getElementById('tab-btn-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', k === 'hr' ? '#hr' : location.pathname + location.search); });
-  show(/^#(hr|no-\d+)$/.test(location.hash) ? 'hr' : 'macro');
+  for (const [k] of tabs) document.getElementById('tab-btn-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', k === 'macro' ? location.pathname + location.search : '#' + k); });
+  show(/^#(hr|no-\d+)$/.test(location.hash) ? 'hr' : /^#(consumer|c-no-\d+)$/.test(location.hash) ? 'consumer' : 'macro');
 }
 </script>
 </body>
