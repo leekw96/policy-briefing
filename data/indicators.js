@@ -9,6 +9,23 @@ window.INDICATORS = {
   {"key": "cost", "name": "가격·원가", "desc": "매입가와 판매가 흐름"},
   {"key": "env", "name": "경영 환경", "desc": "환율·금리"}
  ],
+
+ "channels": {
+  "name": "채널별 식품 매출 (전년동월비)",
+  "period": "2026년 10월", "released": "2026.11.25",
+  "scope": "주요 유통업체 26개사(오프라인 15·온라인 11) 집계. 국가데이터처 전체 시장 통계와 기준이 다름.",
+  "note": "지난해 추석(10월)이 올해는 9월이어서 10월 오프라인 식품 매출은 기저효과로 크게 낮게 나옴.",
+  "source": "산업통상부 주요 유통업체 매출동향(이투데이 보도)",
+  "url": "https://www.etoday.co.kr/news/view/2652708",
+  "rows": [
+   {"channel": "온라인(주요 11개사)", "item": "식품", "value": 17.2},
+   {"channel": "편의점", "item": "가공식품", "value": 3.9},
+   {"channel": "SSM(기업형 슈퍼)", "item": "신선·조리식품", "value": 5.0, "extra": "농수축산물 +2.1%, 가공식품 수치 미공개"},
+   {"channel": "백화점", "item": "식품", "value": -2.6},
+   {"channel": "대형마트", "item": "식품", "value": -13.1},
+   {"channel": "오프라인 전체", "item": "식품군", "value": -2.3}
+  ]
+ },
  "items": [
   {"group": "sales", "name": "소매판매 – 음식료품 등 비내구재", "value": "-2.6", "unit": "% 전월비",
    "change": "전년동월비 -1.4%", "trend": "down", "tone": "bad",

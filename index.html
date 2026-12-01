@@ -89,6 +89,16 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
 .mcard .mchg{font-size:13.5px;font-weight:500}
 .mchg.good{color:var(--ok)}.mchg.bad{color:var(--bad)}.mchg.neutral{color:var(--fg)}
 .mcard .mnote{font-size:12.5px;color:var(--muted);line-height:1.55;margin:2px 0 0}
+.chcard{grid-column:1/-1}
+.chrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:13.5px;padding:6px 0}
+.chrow .chlab small{display:block;color:var(--muted);font-size:12px}
+.chbar{position:relative;height:22px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.chbar .neg,.chbar .pos{height:14px;display:flex;align-items:center}
+.chbar .neg{justify-content:flex-end;border-right:1px solid var(--muted)}
+.chbar .neg span{background:var(--bad);height:100%;border-radius:3px 0 0 3px}
+.chbar .pos span{background:var(--ok);height:100%;border-radius:0 3px 3px 0}
+.chbar b{font-size:12.5px;font-variant-numeric:tabular-nums;padding:0 6px;white-space:nowrap}
+@media(max-width:600px){.chrow{grid-template-columns:1fr}}
 .mcard .mmeta{font-size:12px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px}
 @media print{.filters,.pick,.tabs{display:none}.grid{grid-template-columns:1fr}[hidden]{display:block!important}}
 </style>
@@ -281,6 +291,28 @@ td.nw{white-space:nowrap}td.item{min-width:230px}
       c.append(meta);
       return c;
     }));
+    if (g.key === 'sales' && M.channels && M.channels.rows) {
+      const C = M.channels, c = el('article', 'mcard chcard');
+      c.append(el('div', 'mname', C.name));
+      const max = Math.max(1, ...C.rows.map((r) => Math.abs(Number(r.value) || 0)));
+      for (const r of C.rows) {
+        const v = Number(r.value) || 0, row = el('div', 'chrow');
+        const lab = el('div', 'chlab', r.channel); lab.append(el('small', null, r.item + (r.extra ? ' · ' + r.extra : '')));
+        const bar = el('div', 'chbar'), neg = el('div', 'neg'), pos = el('div', 'pos');
+        const fill = el('span'); fill.style.width = (Math.abs(v) / max * 100) + '%';
+        const num = el('b', null, (v > 0 ? '+' : '') + v.toFixed(1) + '%');
+        if (v < 0) neg.append(num, fill); else pos.append(fill, num);
+        bar.append(neg, pos); row.append(lab, bar); c.append(row);
+      }
+      if (C.note) c.append(el('p', 'mnote', C.note));
+      if (C.scope) c.append(el('p', 'mnote', C.scope));
+      const meta = el('div', 'mmeta');
+      meta.append(el('span', null, '기준 ' + (C.period || '—')), el('span', null, '발표 ' + (C.released || '—')));
+      const u = safeUrl(C.url);
+      if (u) { const a = el('a', null, (C.source || '원문') + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; meta.append(a); }
+      c.append(meta);
+      grid.append(c);
+    }
     sec.append(h, grid);
     return sec;
   }));
